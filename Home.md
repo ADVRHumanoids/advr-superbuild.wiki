@@ -1,13 +1,13 @@
-This handbook contains a guide for installing the robotology build system.
+This wiki contains a guide for installing the advr build system.
 
-The single ''super'' build (the robotology build) pulls code from all the repositories and compiles everything. This mechanisms work similar to a binary distribution, but it provides access to the source code and ''forces'' everybody to get used to the toolchain. Contributions are favored by the fact that everybody has access to the sources and can compile all the modules.
+The single ''super'' build (the advr build) pulls code from all the repositories and compiles everything. This mechanisms work similar to a binary distribution, but it provides access to the source code and ''forces'' everybody to get used to the toolchain. Contributions are favored by the fact that everybody has access to the sources and can compile all the modules.
 
 The modules need to be versioned using the GIT or HG source revision tool. Repositories can be hosted on different servers depending on the choice of the group that maintains it. For example open source code can be hosted on [Github](https://github.com). 
 
 Requirements
 ==========
 
-To simplify integration the software is developed and should be tested run on a single well-defined Linux distribution. At the moment this is Linux Ubuntu 14.04. We are currently working to ensure compatibility on Linux Ubuntu 16.04. This can change in the future when new releases are made available and contains important updates.
+To simplify integration the software is developed and should be tested run on well-defined Linux distributions. At the moment Linux Ubuntu 14.04 and 16.04 are supported. This can change in the future when new releases are made available and contains important updates.
 
 Installation
 ========
@@ -25,9 +25,9 @@ git config --global user.name "John Doe"
 git config --global user.email "john.doe@example.com"
 ```
 
-Then you need to create your ssh keys 
+Then you need to create your ssh keys to speed up the cloning process (avoid to put username and password everytime using https)
 
-To generate a new SSH key just open your terminal and use code below, after substituting the "john.doe@example.com" string with the email you are using (you should use the key for all the servers where the code is hosted, e.g. github.com, gitlab.com ...) 
+To generate a new SSH key just open your terminal and use code below, after substituting the "paolo.guria@example.com" string with the email you are using (you should use the key for all the servers where the code is hosted, e.g. github.com, gitlab.com ...) 
 
 ```bash
 ssh-keygen -t rsa -C "john.doe@example.com"
@@ -45,18 +45,18 @@ cat ~/.ssh/id_rsa.pub
 and add it to your host ssh key panels, for example [Github ssh keys](https://github.com/settings/ssh)
 If you wish  you can add color in git, and notification of the current branch while navigating folders. See the Additional Steps section for more info.
 
-After configuring git you can download the robotology build system
+After configuring git you can download the advr build system
 
 ```bash
-git clone git@github.com:robotology-playground/robotology-superbuild.git
+git clone git@github.com:ADVRHumanoids/advr-superbuild.git
 ```
-downloading the basic dependencies for ADVR-core
+and download the basic dependencies for ADVR-core
 
 ```bash
-cd robotology-superbuild
+cd advr-superbuild
 ./scripts/basic_setup.sh
 ```
-and start the building process, selecting the repos that you want to download on your superbuild:
+finally start the building process, selecting the repos that you want to download on your superbuild:
 
 ```bash
 mkdir -p build
@@ -65,13 +65,13 @@ ccmake ..
 ```
 Here is the view that you should see:
 
-![ccmake example](https://github.com/robotology-playground/robotology-superbuild/blob/master/docs/img/ccmake_empty_cache.png)
+![ccmake example](https://github.com/ADVRHumanoids/advr-superbuild/blob/master/docs/img/ccmake_empty_cache.png)
 
 Just type 'c' to execute the cmake configuration step. You should see something like this:
 
-![ccmake example](https://github.com/robotology-playground/robotology-superbuild/blob/master/docs/img/ccmake_first.png)
+![ccmake example](https://github.com/ADVRHumanoids/advr-superbuild/blob/master/docs/img/ccmake_first.png)
 
-Simply put ON the projects you need (e.g. I am working on WALKMAN robot, so I will put WALKMAN_EU ON).
+Simply put ON the projects you need: to start you will need ADVR-CORE for example.
 
 Do the same for the sub-projects that will appear after configuring again (type 'c' and you will see the available repositories in the projects we put ON).
 
@@ -85,11 +85,14 @@ The superbuild is now configured, enjoy it!
 Super Build Workflow
 ================
 
-Before starting using the superbuild we need to source the robotology-setup.bash in our .bashrc, in order to update the ENV variables according to the superbuild. 
+Before starting using the superbuild we need to source ROS and the robotology-setup.bash in our .bashrc, in order to update the ENV variables according to the superbuild. 
 
 Just add this line on you .bashrc
 
 ```bash
+. /opt/ros/ROS_VERSION/setup.bash
+# e.g. . /opt/ros/kinetic/setup.bash
+
 . /PATH/TO/robotology-setup.bash
 # e.g. . /home/lucamuratore/robotology-superbuild/robotology-setup.bash
 ```
@@ -107,7 +110,7 @@ To begin with the easiest, just build a single project called SUB_PROJECT_NAME:
 cd $ROBOTOLOGY_ROOT
 mkdir build
 make SUB_PROJECT_NAME
-# e.g. make GYM
+# e.g. make XCM
 ```
 
 You will see that the superbuild will first clone the SUB_PROJECT_NAME repository, then build and install its dependecies as specified in the cmake/BuildSUB_PROJECT_NAME.cmake file and then build and install the SUB_PROJECT_NAME module in the COMPONENT folder specified again in the cmake/BuildSUB_PROJECT_NAME.cmake
@@ -123,7 +126,7 @@ cd $ROBOTOLOGY_ROOT/build/modules/module_a
 make
 make install
 ```
-which has the advantage of being easily integrated inside the qtcreator/kdevelop workflow, by selecting the right build folder when opening $ROBOTOLOGY_ROOT/SUB_PROJECT_COMPONENT/SUB_PROJECT_NAME/CMakeLists.txt and [adding a build step for installation to the project](http://www.vladislavonline.com/wp-content/uploads/2011/07/QTCreator.png) 
+which has the advantage of being easily integrated inside the kdevelop workflow, by selecting the right build folder when opening $ROBOTOLOGY_ROOT/SUB_PROJECT_COMPONENT/SUB_PROJECT_NAME/CMakeLists.txt 
 
 * Run:
 
@@ -164,26 +167,11 @@ Freezing dependencies and modules versions
 By writing the correct hashtag for dependency or modules in the ```cmake/ProjectsTags.cmake``` file it is possible to use a specific set of tags for a build.
 
 
-Simulation, Robot, Default profiles
--------------------------------------------------
-
-One can activate the simulation (control time and simulation time are in sync) or default profile (for use with the robot) by running the (self-explanatory) script
-
-```bash
-setup.sh
-```
-
-The setup script will call the desired scripts in order to configure the system (e.g. ```profiles/default/activate-local.sh``` and ```profiles/simulation/activate-local.sh```)
-
 Known Issues
 ==========
 
 ### When editing the include files of my library, I lose changes
 When you install your includes, your IDE might prefer to redirect you to the installed versions rather than the one in your src folder when following an `#include` directive in your code. You might risk not noticing this if you are not used to the workflow of installing your libraries locally. You should therefore list your include files in your `CMakeLists.txt` file, you can take a look at several other projects already in the superbuild to see how this is done. By doing this you will have a list of includes listed in your IDE  which you can edit directly, making sure they come from the src folder instead of the install folder. This step is allowed and encouraged by CMake to communicate to the IDE the list of include files in your project and does not disrupt the compilation process since (the header files are skipped when compiling)[http://www.cmake.org/cmake/help/v2.8.12/cmake.html#prop_sf:HEADER_FILE_ONLY].
-
-Also remember that in qtcreator hovering the mouse over the filename in the top bar shows a tooltip with the full filename.
-
-
 
 Additional Steps
 ============
