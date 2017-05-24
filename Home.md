@@ -21,8 +21,8 @@ sudo apt-get install git cmake cmake-curses-gui
 and configure GIT
 
 ```bash
-git config --global user.name "John Doe"
-git config --global user.email "john.doe@example.com"
+git config --global user.name "Paolo GUria"
+git config --global user.email "paolo.guria@example.com"
 ```
 
 Then you need to create your ssh keys to speed up the cloning process (avoid to put username and password everytime using https)
