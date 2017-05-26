@@ -35,6 +35,12 @@ ssh-keygen -t rsa -C "john.doe@example.com"
 # Generating public/private rsa key pair...
 ```
 
+Add RSA identity to the authentication agent: 
+
+```bash
+ssh-add
+```
+
 Next just use code below 
 
 ```bash
