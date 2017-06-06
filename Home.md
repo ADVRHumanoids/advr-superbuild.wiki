@@ -100,7 +100,7 @@ Just add this line on you .bashrc
 # e.g. . /opt/ros/kinetic/setup.bash
 
 . /PATH/TO/robotology-setup.bash
-# e.g. . /home/lucamuratore/robotology-superbuild/robotology-setup.bash
+# e.g. . /home/lucamuratore/advr-superbuild/robotology-setup.bash
 ```
 
 After the first installation you need to refresh your terminal by sourcing your .bashrc:
@@ -110,14 +110,25 @@ source ~/.bashrc
 ```
 
 Multiple robotology development workflows are possible. 
-To begin with the easiest, just build a single project called SUB_PROJECT_NAME:
+
+
+If you want to build all the enabled projects just type "make" without any argument from the build folder:
 
 ```bash
 cd $ROBOTOLOGY_ROOT
-mkdir build
+cd build
+make
+```
+
+Or just build a single project called SUB_PROJECT_NAME:
+
+```bash
+cd $ROBOTOLOGY_ROOT
+cd build
 make SUB_PROJECT_NAME
 # e.g. make XCM
 ```
+
 
 You will see that the superbuild will first clone the SUB_PROJECT_NAME repository, then build and install its dependecies as specified in the cmake/BuildSUB_PROJECT_NAME.cmake file and then build and install the SUB_PROJECT_NAME module in the COMPONENT folder specified again in the cmake/BuildSUB_PROJECT_NAME.cmake
 
