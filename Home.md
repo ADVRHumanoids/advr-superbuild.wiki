@@ -77,13 +77,15 @@ Just type 'c' to execute the cmake configuration step. You should see something 
 
 ![ccmake example](https://github.com/ADVRHumanoids/advr-superbuild/blob/master/docs/img/ccmake_first.png)
 
-Simply put ON the projects you need: to start you will need ADVR-CORE for example.
+Simply put ON the projects you need: to start you will need ADVR-CORE on.
 
 Do the same for the sub-projects that will appear after configuring again (type 'c' and you will see the available repositories in the projects we put ON).
 
 After choosing the projects, type 'c', wait for the configuration, again 'c', wait for the configuration and then 'g' (generate step).
 
 The superbuild is now configured, enjoy it!
+
+If you are part of the ADVR department you have access to ADVR_shared robot models and config files: simply put on SUPERBUILD_ADVR_shared and configure again.
 
 
 
