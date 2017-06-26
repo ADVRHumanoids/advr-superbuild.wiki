@@ -21,7 +21,7 @@ sudo apt-get install git cmake cmake-curses-gui
 and configure GIT
 
 ```bash
-git config --global user.name "Paolo GUria"
+git config --global user.name "Paolo Guria"
 git config --global user.email "paolo.guria@example.com"
 ```
 
@@ -62,6 +62,25 @@ and download the basic dependencies for ADVR-core
 cd advr-superbuild
 ./scripts/basic_setup.sh
 ```
+
+Before starting using the superbuild we need to source ROS and the robotology-setup.bash in our .bashrc, in order to update the ENV variables according to the superbuild. 
+
+Just add this line on you .bashrc
+
+```bash
+. /opt/ros/ROS_VERSION/setup.bash
+# e.g. . /opt/ros/kinetic/setup.bash
+
+. /PATH/TO/robotology-setup.bash
+# e.g. . /home/lucamuratore/advr-superbuild/robotology-setup.bash
+```
+
+After the first installation you need to refresh your terminal by sourcing your .bashrc:
+
+```bash
+source ~/.bashrc
+```
+
 finally start the building process, selecting the repos that you want to download on your superbuild:
 
 ```bash
@@ -92,24 +111,6 @@ If you are part of the ADVR department you have access to ADVR_shared robot mode
 
 Super Build Workflow
 ================
-
-Before starting using the superbuild we need to source ROS and the robotology-setup.bash in our .bashrc, in order to update the ENV variables according to the superbuild. 
-
-Just add this line on you .bashrc
-
-```bash
-. /opt/ros/ROS_VERSION/setup.bash
-# e.g. . /opt/ros/kinetic/setup.bash
-
-. /PATH/TO/robotology-setup.bash
-# e.g. . /home/lucamuratore/advr-superbuild/robotology-setup.bash
-```
-
-After the first installation you need to refresh your terminal by sourcing your .bashrc:
-
-```bash
-source ~/.bashrc
-```
 
 Multiple robotology development workflows are possible. 
 
