@@ -96,9 +96,11 @@ Just type 'c' to execute the cmake configuration step. You should see something 
 
 ![ccmake example](https://github.com/ADVRHumanoids/advr-superbuild/blob/master/docs/img/ccmake_first.png)
 
-Simply put ON the projects you need: to start you will need ADVR-CORE on.
+Simply put ON the projects you need: to start you will need ADVR-CORE ON.
 
 Do the same for the sub-projects that will appear after configuring again (type 'c' and you will see the available repositories in the projects we put ON).
+
+For example if you are part of ADVR Humanoids, you should put ON the SUPERBUILD_ADVR_shared. 
 
 After choosing the projects, type 'c', wait for the configuration, again 'c', wait for the configuration and then 'g' (generate step).
 
