@@ -165,7 +165,7 @@ make module_a
 Creating a new Project in Github and adding it to the superbuild
 --------------------------------------------------------------------------------------------------------------
 
-From the [new repository](https://github.com/new) page, you need to create a new repository for your module. Once you have the new project, let's call it project_x, you need to create a new file inside the robotology/cmake folder named Buildproject_x.cmake
+From the [new repository](https://github.com/new) page, you need to create a new repository for your module. Once you have the new project, let's call it project_x, you need to create a new file inside the advr-superbuild/cmake folder named Buildproject_x.cmake
 You can take any other file in the same folder as example.
 Once you add the Buildproject_x.cmake file, you need to modify the project CMakeLists.txt file in the superbuild projects folder by adding the line:
 
