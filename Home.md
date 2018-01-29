@@ -65,7 +65,7 @@ cd advr-superbuild
 
 Before starting using the superbuild we need to source ROS and the robotology-setup.bash in our .bashrc, in order to update the ENV variables according to the superbuild. 
 
-Just add this line on you .bashrc
+Just add these 2 lines on your .bashrc
 
 ```bash
 . /opt/ros/ROS_VERSION/setup.bash
